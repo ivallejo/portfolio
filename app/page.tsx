@@ -83,9 +83,9 @@ export default function Home() {
     {
       company: "GSP Servicios Generales (AUNA)",
       logo: "AU",
-      role: "Backend Developer Senior",
+      role: "Tech Lead - autofinanciados/Backend Developer Senior",
       period: "Marzo 2024 - Actualidad",
-      description: "Desarrollo de microservicios aplicando Clean Architecture, DDD y arquitectura hexagonal. Implementación de flujos asincrónicos con Kafka, AWS Lambda, SQS, SNS y EventBridge. Manejo de seguridad con OAuth 2.0 y Amazon Cognito, utilizando Vault y AWS Secret Manager para secretos."
+      description: "Liderazgo técnico de un equipo multidisciplinario de 5 profesionales (Senior 2 Backend, 2 Frontend, 1 QA), coordinando la ejecución de iniciativas desde el levantamiento del requerimiento hasta su puesta en producción, sobre un portafolio de más de 10 productos digitales Multipaís (Perú, México, Colombia). Responsable de Technical Discovery para identificar impactos, dependencias y riesgos antes de definir la solución técnica, actividad que concentra la mayor parte del trabajo (3 discoveries por semana). Coordinación con Engineering Management para traducir prioridades de negocio en actividades técnicas especializadas, definiendo épicas y entregas. Arquitectura y diseño de soluciones aplicando microservicios con Clean Architecture, DDD, arquitectura hexagonal y event-driven architecture usando Kafka como bus de soluciones, DynamoDB para almacenamiento de backups y la mayor parte de datos transaccionales de lectura/escritura. Acompañamiento técnico del equipo mediante code reviews, mentoring y definición de estándares de desarrollo, perfeccionando la técnica y el producto entregado a Product Owner, arquitectura, infraestructura y seguridad. Integraciones BFF entre microservicio y microfrontend en Angular, asegurando escalabilidad y flujos sincrónicos con Kafka, AWS Lambda, SQS, SNS y EventBridge. Seguridad mediante OAuth 2.0 y Amazon Cognito, utilizando Vault y AWS Secrets Manager para secretos. CI/CD con Jenkins, despliegues en AWS (ECS, Lambda), contenedorización con Docker, monitoreo con CloudWatch."
     },
     {
       company: "Quality & Development Software (AUNA)",
@@ -168,7 +168,7 @@ export default function Home() {
           
           {/* Title */}
           <h2 className="text-base md:text-lg text-gray-300 mb-8 font-light tracking-wide">
-            Senior Backend Developer | Especialista en Microservicios Cloud
+            Tech Lead | Software Engineer (Backend) - AWS | Microservices
           </h2>
           
           {/* Action Buttons */}
@@ -214,23 +214,13 @@ export default function Home() {
               </h2>
               <div className="space-y-4 text-base leading-relaxed font-light">
                 <p>
-                  ¡Hola! Soy Luis Fernando, un desarrollador backend senior especializado en 
-                  <strong className="font-medium"> arquitecturas de microservicios</strong> y tecnologías cloud. 
-                  Actualmente trabajo en AUNA desarrollando soluciones escalables para el sector salud.
+                  Ingeniero de Software con más de 10 años de experiencia en desarrollo backend y arquitecturas distribuidas, actualmente liderando equipos técnicos en AUNA. Mi enfoque está en crear un portafolio amplio de productos digitales con <strong className="font-medium">Technical Discovery</strong>, definición de soluciones técnicas, coordinación con Engineering Management y acompañamiento técnico del equipo.
                 </p>
                 <p>
-                  Mi experiencia abarca desde el desarrollo de <strong className="font-medium">microservicios distribuidos</strong> 
-                  hasta la implementación de <strong className="font-medium">arquitecturas hexagonales</strong> y 
-                  <strong className="font-medium">event-driven architecture</strong>. He trabajado con tecnologías como 
-                  <strong className="font-medium">Node.js</strong>, <strong className="font-medium">Spring Boot</strong>, 
-                  <strong className="font-medium">.NET Core</strong> y plataformas cloud como <strong className="font-medium">AWS</strong> 
-                  y <strong className="font-medium">Google Cloud Platform</strong>.
+                  Mi experiencia incluye el liderazgo técnico de un equipo multidisciplinario de 5 profesionales (Senior 2 Backend, 2 Frontend, 1 QA), responsable desde Technical Discovery para identificar impactos, dependencias y riesgos, coordinación con negocio sobre solución técnica, hasta la definición de arquitectura y diseño de soluciones basadas en <strong className="font-medium">Kafka</strong>, <strong className="font-medium">DynamoDB</strong> y almacenamiento de backups, manteniendo un enfoque hands-on sobre el código.
                 </p>
                 <p>
-                  Tengo experiencia en la integración de sistemas complejos mediante 
-                  <strong className="font-medium">Kafka</strong>, <strong className="font-medium">mensajería asíncrona</strong> 
-                  y el desarrollo de <strong className="font-medium">microfrontends</strong> con Angular. 
-                  Mi enfoque se centra en crear soluciones robustas, escalables y mantenibles.
+                  Especializado en arquitecturas hexagonales y event-driven utilizando tecnologías como <strong className="font-medium">Node.js (TypeScript)</strong>, <strong className="font-medium">Kafka</strong>, <strong className="font-medium">AWS (Lambda, ECS, DynamoDB, EventBridge)</strong>, <strong className="font-medium">Clean Architecture</strong>, <strong className="font-medium">DDD</strong>, con seguridad mediante <strong className="font-medium">OAuth 2.0</strong> y <strong className="font-medium">Amazon Cognito</strong>. También manejo pipelines con <strong className="font-medium">Jenkins</strong>, despliegues en <strong className="font-medium">AWS (ECS, Lambda)</strong> y gestión de secretos con <strong className="font-medium">Vault</strong> y <strong className="font-medium">AWS Secrets Manager</strong>.
                 </p>
               </div>
               {/* Social Links */}
