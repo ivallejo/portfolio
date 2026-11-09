@@ -9,9 +9,22 @@ const poppins = Poppins({
   variable: '--font-poppins'
 });
 
+const description =
+  'Tech Lead con más de 13 años en backend y sistemas distribuidos. Lidero a 5 profesionales Senior sobre más de 10 productos digitales del sector salud, con Node.js, TypeScript, Kafka y AWS.';
+
 export const metadata: Metadata = {
-  title: 'Luis Fernando Vallejo - Senior Backend Developer',
-  description: 'Senior Backend Developer especializado en microservicios, arquitecturas cloud y sistemas escalables. Experto en Node.js, Spring Boot, AWS y Google Cloud Platform.',
+  metadataBase: new URL('https://luisvallejo.netlify.app'),
+  title: 'Luis Fernando Vallejo Aguilar - Tech Lead',
+  description,
+  openGraph: {
+    title: 'Luis Fernando Vallejo Aguilar - Tech Lead',
+    description,
+    url: 'https://luisvallejo.netlify.app',
+    siteName: 'Luis Fernando Vallejo Aguilar',
+    images: [{ url: '/avatar.jpeg' }],
+    locale: 'es_PE',
+    type: 'profile',
+  },
 };
 
 export default function RootLayout({
