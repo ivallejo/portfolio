@@ -33,13 +33,16 @@ const experiences = [
         title: 'Líder Técnico (Tech Lead)',
         period: 'Marzo 2024 - Actualidad',
         bullets: [
-          'Llevé iniciativas de más de 10 productos digitales desde el requerimiento hasta producción, liderando a 5 profesionales Senior de Backend, Frontend y QA con Scrum.',
+          'Llevé iniciativas de más de 10 productos digitales desde el requerimiento hasta producción, liderando y mentorizando a 5 profesionales Senior de Backend, Frontend y QA con Scrum.',
           'Anticipé impactos, dependencias y riesgos, analizando cada requerimiento de negocio con Technical Discovery antes de definir la solución técnica.',
           'Desacoplé 2 sistemas consumidores (Agendamiento y App Auna) de la base transaccional principal, diseñando una réplica de agendas con Kafka y DynamoDB.',
+          'Garanticé la estabilidad de los flujos críticos en producción, diseñando DLQ, reintentos con backoff, circuit breakers, timeouts y fallbacks, con alarmas y autorrecuperación.',
+          'Aceleré la creación de nuevos servicios, construyendo librerías internas compartidas, plantillas de microservicios, pipelines y módulos de IaC reutilizables.',
           'Lideré incidentes N3 en productos críticos, con diagnóstico, mitigación y análisis de causa raíz (RCA).',
           'Automaticé al 100 % la gestión operativa de datos que requería intervenciones manuales sobre las bases de datos, desarrollando 5 backoffices internos.',
           'Habilité la infraestructura de cada proyecto en AWS, definiendo los steps de los pipelines de Jenkins y sustentando ante DevOps repositorios, Vault y subcuentas con mapas de arquitectura, flujos Mermaid y costos operativos.',
-          'Reforcé la calidad del código de más de 10 proyectos, revisando el trabajo de todo mi equipo y usando agentes de IA para code review, alertas y seguridad.',
+          'Reduje los costos de AWS de los productos, eliminando ambientes sin uso y migrando recursos a AWS Lambda.',
+          'Elevé la calidad del código de más de 10 proyectos, exigiendo pruebas unitarias con Jest y mocks de AWS, cobertura mínima en el pipeline y revisión en cada PR, apoyado en agentes de IA para code review.',
         ],
       },
       {
@@ -79,7 +82,7 @@ const experiences = [
         period: '',
         bullets: [
           'Alivié la saturación del servidor principal durante la matrícula de todos los estudiantes, desarrollando un sistema de colas con Node.js, Angular y TypeScript.',
-          'Mejoré la escalabilidad de sistemas internos, desarrollando microservicios con Node.js y Laravel Lumen.',
+          'Mejoré la escalabilidad de sistemas internos, desarrollando microservicios con Node.js y Laravel Lumen, desplegados en AWS (EC2, Elastic Beanstalk, Lambda, API Gateway, RDS, S3 y CloudFront).',
           'Publiqué una app móvil híbrida en Apple Store y Google Play, desarrollándola con Ionic.',
         ],
       },
@@ -98,81 +101,108 @@ const previousExperience = [
   },
 ];
 
+const featuredProject = {
+  name: 'Réplica de Agendas',
+  company: 'Auna',
+  role: 'Tech Lead',
+  description:
+    'Los sistemas de Agendamiento y la App Auna consultaban directamente la base transaccional principal. Diseñé una réplica de agendas: cada cambio se publica como evento en Kafka, un consumidor lo procesa y lo guarda en DynamoDB, y los 2 sistemas consumidores leen desde la réplica.',
+  outcome: '2 sistemas consumidores desacoplados de la base transaccional principal.',
+  technologies: ['TypeScript', 'NestJS', 'Kafka', 'DynamoDB', 'AWS Lambda', 'EventBridge', 'Event-Driven Architecture'],
+};
+
 const projects = [
   {
-    name: 'Réplica de Agendas - Auna',
+    name: 'Plantillas y librerías reutilizables',
+    company: 'Auna',
     period: 'Tech Lead',
-    type: 'Profesional',
     description:
-      'Diseño de una réplica de agendas para desacoplar 2 sistemas consumidores, Agendamiento y App Auna, de la base transaccional principal. Los cambios se propagan como eventos por Kafka y se almacenan en DynamoDB, de modo que las consultas de los consumidores ya no dependen de la base principal.',
-    technologies: ['TypeScript', 'NestJS', 'Kafka', 'DynamoDB', 'AWS', 'Lambda', 'EventBridge', 'Event-Driven Architecture'],
+      'Construí la base común de los nuevos servicios: librerías internas compartidas, plantillas de microservicios, pipelines y módulos de IaC reutilizables, para que cada proyecto arranque con los mismos estándares.',
+    technologies: ['TypeScript', 'NestJS', 'Jenkins', 'Pulumi', 'IaC'],
   },
   {
-    name: 'Compra de Exámenes Laboratorio - MX',
-    period: '2024',
-    type: 'Profesional',
+    name: 'Backoffices internos',
+    company: 'Auna',
+    period: 'Tech Lead',
     description:
-      'Backend para una aplicación web que permite a los usuarios comprar exámenes médicos de manera sencilla, similar a un carrito de compras. Los usuarios pueden elegir entre diferentes tipos de exámenes, registrar sus datos y realizar el pago en línea de forma segura. El sistema gestiona la información de los productos, los datos de los pacientes y el proceso de pago, además de enviar notificaciones automáticas sobre el estado de la compra.',
-    technologies: ['TypeScript', 'NestJS', 'PostgreSQL', 'Pulumi', 'AWS', 'API Gateway', 'Cognito', 'ECS Fargate', 'Docker', 'ECR', 'RDS', 'DynamoDB', 'Lambda', 'SQS', 'Niubiz', 'SES', 'S3'],
+      'Desarrollé 5 backoffices internos que automatizaron al 100 % la gestión operativa de datos, que antes requería intervenciones manuales directamente sobre las bases de datos.',
+    technologies: [] as string[],
   },
   {
-    name: 'Gestión de Notificaciones - MiAuna',
+    name: 'Compra de exámenes de laboratorio (México)',
+    company: 'Auna',
     period: '2024',
-    type: 'Profesional',
     description:
-      'Solución para el envío automatizado de notificaciones a usuarios de la app MiAuna, a partir de la carga de un archivo Excel con los números de contacto. El proceso utiliza flujos asincrónicos para procesar los datos y enviar notificaciones de manera eficiente y segura. La infraestructura se implementó en AWS, permitiendo alta disponibilidad y escalabilidad.',
-    technologies: ['TypeScript', 'NestJS', 'Pulumi', 'AWS', 'Cognito', 'ECS', 'Fargate', 'DynamoDB', 'SQS', 'SNS', 'S3', 'API Gateway', 'Docker', 'Lambda'],
+      'Backend de una tienda en línea de exámenes médicos: catálogo, registro de pacientes, pago en línea y notificaciones automáticas del estado de la compra. Desplegado en ECS Fargate, con infraestructura como código en Pulumi.',
+    technologies: ['TypeScript', 'NestJS', 'PostgreSQL', 'Pulumi', 'API Gateway', 'Cognito', 'ECS Fargate', 'RDS', 'DynamoDB', 'Lambda', 'SQS', 'SES', 'S3', 'Niubiz'],
+  },
+  {
+    name: 'Notificaciones masivas - MiAuna',
+    company: 'Auna',
+    period: '2024',
+    description:
+      'Envío automatizado de notificaciones a usuarios de la app MiAuna a partir de un archivo Excel, procesado con flujos asíncronos en SQS y SNS para soportar envíos masivos.',
+    technologies: ['TypeScript', 'NestJS', 'Pulumi', 'Cognito', 'ECS Fargate', 'DynamoDB', 'SQS', 'SNS', 'S3', 'API Gateway', 'Lambda'],
   },
   {
     name: 'Portal Oncosalud - Microservicios',
+    company: 'Auna',
     period: '2023 - 2024',
-    type: 'Profesional',
     description:
-      'Migración del portal Oncosalud de una arquitectura monolítica en Laravel a microservicios en AWS, con un portal de 23 microfrontends desplegables de forma independiente. Integración con SAP y la pasarela de pagos Niubiz para la gestión de pacientes, programas y pagos en línea, con jobs de reportes diarios y patrones como Backend for Frontend y monorepositorio.',
-    technologies: ['TypeScript', 'NestJS', 'Laravel', 'Angular', 'Module Federation', 'Pulumi', 'AWS', 'API Gateway', 'Cognito', 'ECS Fargate', 'Docker', 'PostgreSQL', 'SAP', 'Niubiz', 'TypeORM', 'NX'],
+      'Participé en la migración del portal Oncosalud de un monolito en Laravel a microservicios en AWS, con 23 microfrontends desplegables de forma independiente. Integré SAP y la pasarela Niubiz para pagos en línea y su conciliación, con jobs de reportes diarios.',
+    technologies: ['TypeScript', 'NestJS', 'Angular', 'Module Federation', 'Nx', 'Pulumi', 'API Gateway', 'Cognito', 'ECS Fargate', 'PostgreSQL', 'TypeORM', 'SAP', 'Niubiz'],
   },
   {
-    name: 'Actualización de Estados de Órdenes - ERP Tottus',
+    name: 'Estados de órdenes - ERP TOTTUS',
+    company: 'Neksys',
     period: '2022',
-    type: 'Profesional',
     description:
-      'Modernización del sistema ERP de Tottus mediante microservicios para automatizar la gestión de estados de órdenes. La solución procesa eventos y actualiza la información en tiempo real, sobre una arquitectura cloud nativa en Google Cloud Platform con contenedores, integración continua y servicios gestionados.',
-    technologies: ['Spring Boot', 'Node.js', 'C#', 'PostgreSQL', 'Kafka', 'Google Cloud', 'GKE', 'Docker', 'GitLab CI', 'Secret Manager', 'Firestore', 'BigQuery', 'Pub/Sub', 'Kustomize', 'CloudSQL'],
+      'Microservicios que automatizan la gestión de estados de órdenes del ERP de TOTTUS: procesan eventos y actualizan la información en tiempo real, sobre GCP con contenedores e integración continua.',
+    technologies: ['Spring Boot', 'Node.js', 'C#', 'PostgreSQL', 'Kafka', 'Pub/Sub', 'GKE', 'Cloud SQL', 'Firestore', 'BigQuery', 'GitLab CI'],
   },
   {
-    name: 'Procesamiento de Pedidos - ERP Tottus',
+    name: 'Procesamiento de pedidos - ERP TOTTUS',
+    company: 'Neksys',
     period: '2021',
-    type: 'Profesional',
     description:
-      'Sistema de procesamiento de pedidos para integración con sistemas externos mediante flujos de eventos asincrónicos, con trazabilidad completa del proceso. Incluye una aplicación Angular para monitorear los pedidos, consultar su estado de registro y detectar fallos.',
-    technologies: ['Node.js', 'C#', 'Angular', 'Google Cloud', 'GKE', 'Docker', 'Kafka', 'Pub/Sub', 'Firestore', 'Secret Manager', 'DataDog', 'GitLab CI/CD'],
+      'Integración de pedidos con sistemas externos mediante eventos asíncronos y trazabilidad de punta a punta, con una aplicación Angular para monitorear los pedidos y detectar fallos.',
+    technologies: ['Node.js', 'C#', 'Angular', 'Kafka', 'Pub/Sub', 'GKE', 'Firestore', 'Datadog', 'GitLab CI/CD'],
+  },
+  {
+    name: 'Sistema de colas de matrícula',
+    company: 'Universidad Científica del Sur',
+    period: '2019 - 2021',
+    description:
+      'Durante la matrícula, todos los estudiantes entraban a la vez y saturaban el servidor principal. Desarrollé un sistema de colas que ordena el ingreso y protege al servidor en los picos de demanda.',
+    technologies: ['Node.js', 'TypeScript', 'Angular'],
+  },
+  {
+    name: 'App Lucia',
+    company: 'Universidad Científica del Sur',
+    period: '2019 - 2021',
+    description:
+      'App móvil híbrida para los estudiantes, publicada en Apple Store y Google Play.',
+    technologies: ['Ionic', 'Node.js', 'TypeScript'],
   },
 ];
 
-const personalProjects = [
+const freelanceProjects = [
   {
-    name: 'Femalab - Gestión de Atenciones Médicas',
+    name: 'Portal de proveedores - Empresa naviera',
+    meta: 'Full stack independiente · 2026',
     description:
-      'Sistema integral para la gestión de citas médicas que permite el registro de pacientes, especialidades y exámenes en el módulo de admisión. Gestiona pagos y genera boletas automáticamente, facilitando la declaración de facturas en SUNAT. Incluye reportes basados en órdenes médicas.',
-    technologies: ['C#', 'MVC', 'SQL Server', 'MySQL', 'Laravel', 'jQuery', 'Bootstrap', 'IIS'],
+      'Portal donde los proveedores registran sus comprobantes de pago, con o sin orden de compra. Los valida contra SUNAT y SAP, los envía a aprobación por área y empresa del grupo, y se contabilizan automáticamente en SAP cada día. Construido con arquitectura hexagonal y especificaciones aprobadas antes de implementar.',
+    technologies: ['Angular 20', 'Tailwind CSS', '.NET 10', 'EF Core', 'SQL Server', 'JWT', 'Arquitectura hexagonal', 'SAP', 'SUNAT'],
   },
   {
-    name: 'Portal de Proveedores',
-    description:
-      'Portal web para que los proveedores registren y actualicen sus servicios, consulten el estado de sus pagos y generen reportes de facturación.',
-    technologies: ['PHP', 'Laravel', 'MySQL', 'jQuery', 'Bootstrap', 'JavaScript'],
+    name: 'Femalab - Atenciones médicas',
+    description: 'Citas, admisión, pagos y emisión de boletas con declaración en SUNAT.',
+    technologies: ['C#', 'Laravel', 'SQL Server', 'MySQL'],
   },
   {
-    name: 'Módulo de Carnet Virtual',
-    description:
-      'Carnet virtual que integra datos de diferentes servicios y permite actualizar información personal e imágenes en tiempo real.',
-    technologies: ['Angular', 'Laravel', 'MySQL', 'AWS', 'EC2', 'S3', 'Nginx', 'Bootstrap'],
-  },
-  {
-    name: 'Módulo de Reportes - ERP PUCP',
-    description:
-      'Módulo de reportes para el ERP de la Pontificia Universidad Católica del Perú: 7 tipos de reportes con filtros y cálculos por parámetros, exportables a Excel con los formatos solicitados.',
-    technologies: ['PHP', 'Laravel', 'SQL', 'jQuery', 'Bootstrap 5', 'Excel'],
+    name: 'Reportes - ERP PUCP',
+    description: '7 reportes parametrizables, exportables a Excel, para el ERP de la PUCP.',
+    technologies: ['PHP', 'Laravel', 'SQL'],
   },
 ];
 
@@ -202,6 +232,57 @@ const isExternal = (href: string) => href.startsWith('http');
 
 function Tag({ children }: { children: React.ReactNode }) {
   return <span className="bg-gray-900 text-white px-1.5 py-0.5 rounded-md text-[10px] font-light">{children}</span>;
+}
+
+function DiagramNode({ title, detail, accent = false }: { title: string; detail: string; accent?: boolean }) {
+  return (
+    <div
+      className={`rounded-md border px-3 py-2 text-center w-full md:w-auto md:flex-1 ${
+        accent ? 'border-blue-600 bg-blue-50' : 'border-gray-200 bg-white'
+      }`}
+    >
+      <p className="text-xs font-medium text-gray-900">{title}</p>
+      <p className="text-[10px] font-light text-gray-500">{detail}</p>
+    </div>
+  );
+}
+
+function DiagramArrow({ label }: { label?: string }) {
+  return (
+    <div className="flex md:flex-col items-center justify-center gap-1 text-gray-400 shrink-0" aria-hidden="true">
+      <span className="md:hidden">↓</span>
+      <span className="hidden md:inline">→</span>
+      {label && <span className="text-[10px] font-light text-gray-500">{label}</span>}
+    </div>
+  );
+}
+
+function ReplicaDiagram() {
+  return (
+    <figure className="mt-4">
+      <div
+        className="flex flex-col md:flex-row md:items-stretch items-center gap-2"
+        role="img"
+        aria-label="Flujo de la réplica de agendas: la base transaccional publica cambios como eventos en Kafka, un consumidor los guarda en DynamoDB y los sistemas de Agendamiento y App Auna leen desde la réplica."
+      >
+        <DiagramNode title="Base transaccional" detail="origen de las agendas" />
+        <DiagramArrow label="eventos de cambio" />
+        <DiagramNode title="Apache Kafka" detail="tópicos de agendas" />
+        <DiagramArrow />
+        <DiagramNode title="Consumidor" detail="procesa y transforma" />
+        <DiagramArrow />
+        <DiagramNode title="DynamoDB" detail="réplica de agendas" accent />
+        <DiagramArrow label="lectura" />
+        <div className="flex flex-row md:flex-col gap-2 w-full md:w-auto md:flex-1">
+          <DiagramNode title="Agendamiento" detail="consumidor" />
+          <DiagramNode title="App Auna" detail="consumidor" />
+        </div>
+      </div>
+      <figcaption className="mt-2 text-[10px] font-light text-gray-500 text-center">
+        Diagrama simplificado. Los consumidores ya no consultan la base transaccional.
+      </figcaption>
+    </figure>
+  );
 }
 
 export default function Home() {
@@ -393,32 +474,55 @@ export default function Home() {
       <section id="projects" className="scroll-mt-12 py-16 px-6 lg:px-10 xl:px-16 bg-gray-50 text-gray-900">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-light mb-8 text-center tracking-tight">Proyectos destacados</h2>
+
+          <article className="border border-gray-100 rounded-md p-5 md:p-6 bg-white mb-6">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="bg-blue-600 text-white px-2 py-0.5 rounded-md text-xs font-medium">Destacado</span>
+              <span className="text-gray-500 font-light text-xs">
+                {featuredProject.company} · {featuredProject.role}
+              </span>
+            </div>
+            <h3 className="text-lg font-medium text-gray-900 leading-tight mb-2">{featuredProject.name}</h3>
+            <p className="text-gray-600 mb-2 leading-relaxed font-light text-sm">{featuredProject.description}</p>
+            <p className="text-gray-900 mb-3 text-sm">
+              <span className="font-medium">Resultado:</span> <span className="font-light">{featuredProject.outcome}</span>
+            </p>
+            <div className="flex flex-wrap gap-1">
+              {featuredProject.technologies.map((tech) => (
+                <Tag key={tech}>{tech}</Tag>
+              ))}
+            </div>
+            <ReplicaDiagram />
+          </article>
+
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
             {projects.map((project) => (
               <div key={project.name} className="border border-gray-100 rounded-md p-4 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-white">
-                <h3 className="text-base font-medium text-gray-900 leading-tight mb-2">{project.name}</h3>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-blue-600 text-white px-2 py-0.5 rounded-md text-xs font-medium">{project.type}</span>
-                  <span className="text-gray-500 font-light text-xs">{project.period}</span>
-                </div>
+                <h3 className="text-base font-medium text-gray-900 leading-tight mb-1">{project.name}</h3>
+                <p className="text-gray-500 font-light text-xs mb-2">
+                  {project.company} · {project.period}
+                </p>
                 <p className="text-gray-600 mb-2 leading-relaxed font-light text-xs">{project.description}</p>
-                <div className="flex flex-wrap gap-1">
-                  {project.technologies.map((tech) => (
-                    <Tag key={tech}>{tech}</Tag>
-                  ))}
-                </div>
+                {project.technologies.length > 0 && (
+                  <div className="flex flex-wrap gap-1">
+                    {project.technologies.map((tech) => (
+                      <Tag key={tech}>{tech}</Tag>
+                    ))}
+                  </div>
+                )}
               </div>
             ))}
           </div>
 
-          <h3 className="text-xl font-light mb-6 text-center tracking-tight">Proyectos personales</h3>
-          <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-            {personalProjects.map((project) => (
-              <div key={project.name} className="border border-gray-100 rounded-md p-4 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 bg-white">
-                <div className="mb-2">
-                  <span className="bg-green-600 text-white px-2 py-0.5 rounded-md text-xs font-medium">Personal</span>
-                </div>
-                <h4 className="text-base font-medium mb-2 text-gray-900">{project.name}</h4>
+          <h3 className="text-base font-light mb-4 text-center tracking-tight text-gray-700">Proyectos freelance</h3>
+          <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+            {freelanceProjects.map((project, index) => (
+              <div
+                key={project.name}
+                className={`border border-gray-100 rounded-md p-3 bg-white ${index === 0 ? 'sm:col-span-2' : ''}`}
+              >
+                <h4 className="text-sm font-medium mb-1 text-gray-900">{project.name}</h4>
+                {'meta' in project && <p className="text-gray-500 font-light text-xs mb-1">{project.meta}</p>}
                 <p className="text-gray-600 mb-2 leading-relaxed font-light text-xs">{project.description}</p>
                 <div className="flex flex-wrap gap-1">
                   {project.technologies.map((tech) => (
