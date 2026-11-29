@@ -39,7 +39,7 @@ const experiences = [
           'Garanticé la estabilidad de los flujos críticos en producción, diseñando DLQ, reintentos con backoff, circuit breakers, timeouts y fallbacks, con alarmas y autorrecuperación.',
           'Aceleré la creación de nuevos servicios, construyendo librerías internas compartidas, plantillas de microservicios, pipelines y módulos de IaC reutilizables.',
           'Lideré incidentes N3 en productos críticos, con diagnóstico, mitigación y análisis de causa raíz (RCA).',
-          'Automaticé al 100 % la gestión operativa de datos que requería intervenciones manuales sobre las bases de datos, desarrollando 5 backoffices internos.',
+          'Traduje las necesidades de negocio en soluciones técnicas, refinando historias de usuario con Product Owners y UX y sustentando avances y propuestas ante gerencia.',
           'Habilité la infraestructura de cada proyecto en AWS, definiendo los steps de los pipelines de Jenkins y sustentando ante DevOps repositorios, Vault y subcuentas con mapas de arquitectura, flujos Mermaid y costos operativos.',
           'Reduje los costos de AWS de los productos, eliminando ambientes sin uso y migrando recursos a AWS Lambda.',
           'Elevé la calidad del código de más de 10 proyectos, exigiendo pruebas unitarias con Jest y mocks de AWS, cobertura mínima en el pipeline y revisión en cada PR, apoyado en agentes de IA para code review.',
@@ -119,14 +119,6 @@ const projects = [
     description:
       'Construí la base común de los nuevos servicios: librerías internas compartidas, plantillas de microservicios, pipelines y módulos de IaC reutilizables, para que cada proyecto arranque con los mismos estándares.',
     technologies: ['TypeScript', 'NestJS', 'Jenkins', 'Pulumi', 'IaC'],
-  },
-  {
-    name: 'Backoffices internos',
-    company: 'Auna',
-    period: 'Tech Lead',
-    description:
-      'Desarrollé 5 backoffices internos que automatizaron al 100 % la gestión operativa de datos, que antes requería intervenciones manuales directamente sobre las bases de datos.',
-    technologies: [] as string[],
   },
   {
     name: 'Compra de exámenes de laboratorio (México)',
