@@ -31,7 +31,7 @@ const experiences = [
     roles: [
       {
         title: 'Líder Técnico (Tech Lead)',
-        period: 'Marzo 2024 - Actualidad, promovido desde Backend Developer Senior',
+        period: 'Marzo 2024 - Actualidad',
         bullets: [
           'Llevé iniciativas de más de 10 productos digitales desde el requerimiento hasta producción, liderando a 5 profesionales Senior de Backend, Frontend y QA con Scrum.',
           'Anticipé impactos, dependencias y riesgos, analizando cada requerimiento de negocio con Technical Discovery antes de definir la solución técnica.',
@@ -177,14 +177,18 @@ const personalProjects = [
 ];
 
 const skills = [
-  { group: 'Liderazgo', items: ['Technical Leadership', 'Technical Discovery', 'Incident Management', 'Root Cause Analysis', 'Mentoring', 'Code Review', 'Scrum'] },
-  { group: 'Arquitectura', items: ['Microservicios', 'Event-Driven Architecture', 'DDD', 'Arquitectura hexagonal', 'Clean Architecture', 'Backend for Frontend', 'Microfrontends'] },
-  { group: 'Backend', items: ['Node.js', 'TypeScript', 'NestJS', 'Java', 'Spring Boot', '.NET Core', 'Laravel', 'APIs REST'] },
-  { group: 'Frontend', items: ['Angular', 'React', 'Module Federation', 'Ionic'] },
-  { group: 'Cloud', items: ['AWS Lambda', 'ECS', 'DynamoDB', 'RDS', 'MSK', 'CloudFront', 'EventBridge', 'SQS', 'SNS', 'S3', 'Cognito', 'Secrets Manager', 'CloudWatch', 'GCP Pub/Sub', 'Firestore', 'Kubernetes'] },
-  { group: 'Mensajería y datos', items: ['Apache Kafka', 'Google Pub/Sub', 'DynamoDB', 'PostgreSQL', 'SQL Server', 'Oracle'] },
-  { group: 'DevOps y seguridad', items: ['Docker', 'Kubernetes', 'Jenkins', 'GitLab CI/CD', 'Pulumi', 'HashiCorp Vault', 'OAuth 2.0', 'Azure AD', 'Snyk'] },
-  { group: 'Calidad', items: ['Unit Testing', 'TDD', 'Agentes de IA para code review'] },
+  { group: 'Liderazgo', items: ['Technical Leadership', 'Technical Discovery', 'Estimación y planificación', 'Entrevistas técnicas', 'Mentoría y onboarding', 'Code Review', 'Incident Management', 'Postmortems / RCA', 'Scrum', 'Kanban'] },
+  { group: 'Arquitectura', items: ['Microservicios', 'Event-Driven', 'CQRS', 'Event Sourcing', 'DDD', 'Arquitectura hexagonal', 'Clean Architecture', 'BFF', 'Multi-tenant', 'WebSockets / SSE', 'OpenAPI', 'Rate limiting', 'Idempotencia'] },
+  { group: 'Backend', items: ['Node.js', 'TypeScript', 'NestJS', 'Express', 'Fastify', 'Java 17+', 'Spring Boot', 'Spring Cloud', 'Python', 'FastAPI', 'Django', '.NET Core', 'Laravel', 'GraphQL', 'APIs REST'] },
+  { group: 'Frontend', items: ['Angular', 'RxJS', 'NgRx', 'React', 'Redux', 'Vue.js', 'Tailwind CSS', 'Microfrontends', 'Module Federation', 'Ionic'] },
+  { group: 'AWS', items: ['Lambda', 'API Gateway', 'Step Functions', 'ECS', 'DynamoDB', 'RDS', 'Aurora', 'MSK', 'EventBridge', 'SQS', 'SNS', 'S3', 'CloudFront', 'Cognito', 'Secrets Manager', 'CloudWatch', 'VPC', 'IAM', 'Route 53'] },
+  { group: 'GCP', items: ['Kubernetes (GKE)', 'Cloud Run', 'Cloud Functions', 'Pub/Sub', 'BigQuery', 'Firestore', 'Secret Manager'] },
+  { group: 'Mensajería y datos', items: ['Apache Kafka', 'RabbitMQ', 'Google Pub/Sub', 'BullMQ', 'Redis', 'PostgreSQL', 'MySQL', 'SQL Server', 'Oracle', 'MongoDB', 'DynamoDB', 'Elasticsearch', 'Power BI'] },
+  { group: 'DevOps', items: ['Docker', 'Kubernetes', 'Jenkins', 'GitLab CI/CD', 'GitHub Actions', 'Terraform', 'Pulumi', 'AWS CDK', 'Serverless Framework', 'Nginx', 'Linux'] },
+  { group: 'Observabilidad y seguridad', items: ['Datadog', 'Grafana', 'Prometheus', 'OpenTelemetry', 'OAuth 2.0', 'JWT', 'Keycloak', 'HashiCorp Vault', 'AWS KMS', 'AWS WAF', 'Snyk', 'OWASP Top 10'] },
+  { group: 'Integraciones', items: ['Niubiz', 'Culqi', 'Mercado Pago', 'Stripe', 'PayPal', 'SAP (RFC, BAPI, OData)', 'Facturación electrónica SUNAT', 'Amazon SES', 'Twilio', 'WhatsApp API'] },
+  { group: 'Calidad', items: ['Jest', 'JUnit', 'Mockito', 'Cypress', 'Playwright', 'TDD', 'SonarQube', 'Postman'] },
+  { group: 'IA', items: ['APIs de LLM (OpenAI, AWS Bedrock, Claude)', 'Agentes de IA para code review', 'Claude Code', 'MCP', 'GitHub Copilot'] },
 ];
 
 const socialLinks = [
@@ -463,7 +467,11 @@ export default function Home() {
             </div>
             <div className="bg-white rounded-md p-4 border border-gray-100">
               <h3 className="font-medium text-gray-900">Idiomas</h3>
-              <p className="text-gray-600 font-light">Español: nativo · Inglés: básico</p>
+              <p className="text-gray-600 font-light">Español: nativo · Inglés: intermedio en lectura y escritura técnica</p>
+            </div>
+            <div className="bg-white rounded-md p-4 border border-gray-100">
+              <h3 className="font-medium text-gray-900">Certificaciones</h3>
+              <p className="text-gray-600 font-light">AWS Certified Cloud Practitioner</p>
             </div>
           </div>
         </div>
