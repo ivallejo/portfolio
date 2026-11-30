@@ -45,15 +45,6 @@ const experiences = [
           'Elevé la calidad del código de más de 10 proyectos, exigiendo pruebas unitarias con Jest y mocks de AWS, cobertura mínima en el pipeline y revisión en cada PR, apoyado en agentes de IA para code review.',
         ],
       },
-      {
-        title: 'Backend Developer Senior',
-        period: 'Julio 2023 - Febrero 2024',
-        bullets: [
-          'Aseguré la ejecución y conciliación de las transacciones de pago del Portal Oncosalud, integrando SAP y la pasarela de pagos Niubiz.',
-          'Mejoré la trazabilidad y el control financiero de los pagos, automatizando jobs de reportes diarios.',
-          'Contribuí al despliegue independiente de un portal de 23 microfrontends, construyendo microservicios con NestJS y microfrontends con Angular y Module Federation.',
-        ],
-      },
     ],
   },
   {
