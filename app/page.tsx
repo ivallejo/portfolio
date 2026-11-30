@@ -27,11 +27,11 @@ const experiences = [
   {
     company: 'Auna (GSP Servicios Generales y Quality & Development Software)',
     logo: 'AU',
-    period: 'Julio 2023 - Actualidad · Remoto',
+    period: 'Julio 2023 - Actualidad',
     roles: [
       {
         title: 'Líder Técnico (Tech Lead)',
-        period: 'Marzo 2024 - Actualidad',
+        period: '',
         bullets: [
           'Llevé iniciativas de más de 10 productos digitales desde el requerimiento hasta producción, liderando y mentorizando a 5 profesionales Senior de Backend, Frontend y QA con Scrum.',
           'Anticipé impactos, dependencias y riesgos, analizando cada requerimiento de negocio con Technical Discovery antes de definir la solución técnica.',
@@ -50,7 +50,7 @@ const experiences = [
   {
     company: 'Neksys SAC',
     logo: 'NK',
-    period: 'Septiembre 2021 - Junio 2023 · Remoto',
+    period: 'Septiembre 2021 - Junio 2023',
     roles: [
       {
         title: 'Desarrollador Senior',
